@@ -2014,6 +2014,9 @@ def regexp_count(
         1
     """
     pattern = coerce_to_expr(pattern)
+    # The SQL function only accepts flags after start, so default start to 1.
+    if flags is not None and start is None:
+        start = 1
     start = coerce_to_expr_or_none(start)
     flags = coerce_to_expr_or_none(flags)
     return Expr(

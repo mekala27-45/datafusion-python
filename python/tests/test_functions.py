@@ -2548,6 +2548,14 @@ class TestPythonicNativeTypes:
         ).collect()
         assert result[0].column(0)[0].as_py() == 1
 
+    def test_regexp_count_flags_without_start(self):
+        ctx = SessionContext()
+        df = ctx.from_pydict({"a": ["abcABC", None]})
+        result = df.select(
+            f.regexp_count(column("a"), "abc", flags="i").alias("c")
+        ).collect()
+        assert result[0].column(0).to_pylist() == [2, None]
+
     def test_log_native_int(self):
         ctx = SessionContext()
         df = ctx.from_pydict({"a": [100.0]})
